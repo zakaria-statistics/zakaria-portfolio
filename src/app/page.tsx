@@ -102,7 +102,7 @@ export default function Home() {
                     </ul>
                   </div>
                 </li>
-                <li className="flex gap-2"><Branch /><span><strong className="text-blue">GPU virtual machine</strong> <span className="text-text-dim">(speech and language model experiments)</span></span></li>
+                <li className="flex gap-2"><Branch /><span><strong className="text-blue">GPU virtual machine</strong> <span className="text-text-dim">(language model experiments)</span></span></li>
                 <li className="flex gap-2"><Branch last /><span><strong className="text-blue">Network storage</strong> <span className="text-text-dim">(files shared with my phone and laptop)</span></span></li>
               </ul>
             </li>
