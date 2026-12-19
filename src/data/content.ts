@@ -23,7 +23,7 @@ export const navLinks = [
 export const hero = {
   headline: "I help take applications from commit to production, with security checks along the way.",
   intro:
-    "I’m Zakaria, a DevSecOps and cloud engineer in Casablanca. I’ve worked at We Are Beebay since February 2024, delivering business applications for a large retail client.",
+    "I’m Zakaria, a DevSecOps and cloud engineer in Casablanca. I’ve worked in DevOps since 2022, and at We Are Beebay since February 2024, delivering business applications for a large retail client.",
   facts: [
     { key: "location", value: "Casablanca, Morocco" },
     { key: "languages", value: "English, French" },
@@ -44,8 +44,8 @@ export const stages: Stage[] = [
     id: "build",
     name: "Build",
     summary: "Every commit becomes a container image the same way, whoever pushed it.",
-    work: ["Docker", "GitLab CI", "GitHub Actions"],
-    lab: ["Jenkins"],
+    work: ["Docker", "GitLab CI", "GitHub Actions", "Jenkins"],
+    lab: [],
   },
   {
     id: "test",
@@ -58,8 +58,8 @@ export const stages: Stage[] = [
     id: "secure",
     name: "Secure",
     summary: "Scanners look at the code and its dependencies, then the findings get sorted so people fix the right ones first.",
-    work: ["Security checks in CI"],
-    lab: ["SonarQube", "SpotBugs", "Dependency-Check", "Gitleaks", "OWASP ZAP"],
+    work: ["Security checks in CI", "SonarQube quality gates"],
+    lab: ["SpotBugs", "Dependency-Check", "Gitleaks", "OWASP ZAP"],
   },
   {
     id: "accept",
@@ -72,8 +72,8 @@ export const stages: Stage[] = [
     id: "deploy",
     name: "Deploy",
     summary: "At work I deploy application workloads to a Kubernetes cluster the client runs. At home I run the cluster too.",
-    work: ["Kubernetes workloads"],
-    lab: ["kubeadm", "Helm", "Argo CD", "Traefik", "Terraform", "Ansible"],
+    work: ["Kubernetes workloads", "NGINX", "Ansible"],
+    lab: ["kubeadm", "Helm", "Argo CD", "Traefik", "Terraform"],
   },
   {
     id: "observe",
@@ -110,6 +110,18 @@ export const work = {
       tools: ["GitHub Actions"],
     },
   ],
+};
+
+export const earlierWork = {
+  company: "MTS System",
+  role: "DevOps Engineer",
+  period: "2022 to 2024",
+  points: [
+    "Built Jenkins pipelines for Spring Boot and Next.js applications, with SonarQube quality gates that stopped builds below the standard.",
+    "Kept test environments consistent with Ansible and Vagrant.",
+    "Set up NGINX reverse proxies with Let’s Encrypt certificates that renew automatically.",
+  ],
+  tools: ["Jenkins", "SonarQube", "Ansible", "Vagrant", "NGINX"],
 };
 
 export const lab = {

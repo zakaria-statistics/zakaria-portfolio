@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import PostList from "@/components/PostList";
 import Pipeline from "@/components/Pipeline";
 import TerminalWindow from "@/components/TerminalWindow";
-import { courses, education, hero, lab, learning, projects, site, work } from "@/data/content";
+import { courses, earlierWork, education, hero, lab, learning, projects, site, work } from "@/data/content";
 
 const link = "text-cyan underline decoration-border underline-offset-4 hover:text-green hover:decoration-green transition-colors";
 
@@ -61,13 +61,14 @@ export default function Home() {
           <Pipeline />
         </Section>
 
-        <Section id="work" title="work" command="cat /var/log/career.log" heading={`Work at ${work.company}`}>
-          <p className="mt-3"><span className="text-yellow">[{work.period}]</span> <span className="text-blue">{work.role}</span></p>
+        <Section id="work" title="work" command="cat /var/log/career.log" heading="Work">
+          <h3 className="mt-5 text-green font-bold text-xl">{work.company}</h3>
+          <p className="mt-1"><span className="text-yellow">[{work.period}]</span> <span className="text-blue">{work.role}</span></p>
           <p className="mt-4 max-w-[68ch] text-text-dim">{work.intro}</p>
           <div className="mt-8 space-y-9 border-l-2 border-border pl-5 sm:pl-7">
             {work.projects.map((p) => (
               <article key={p.title}>
-                <h3 className="text-green font-bold text-lg">{p.title}</h3>
+                <h4 className="text-cyan font-bold text-lg">{p.title}</h4>
                 <p className="mt-2 max-w-[68ch] text-text-dim">{p.problem}</p>
                 <p className="mt-2 max-w-[68ch]">{p.part}</p>
                 <ul className="mt-3 flex flex-wrap gap-2 text-sm" aria-label="Tools">
@@ -76,6 +77,14 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <h3 className="mt-14 text-green font-bold text-xl">{earlierWork.company}</h3>
+          <p className="mt-1"><span className="text-yellow">[{earlierWork.period}]</span> <span className="text-blue">{earlierWork.role}</span></p>
+          <ul className="mt-4 space-y-2 max-w-[72ch]">
+            {earlierWork.points.map((t, i) => <li key={t} className="flex gap-2"><Branch last={i === earlierWork.points.length - 1} />{t}</li>)}
+          </ul>
+          <ul className="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Tools">
+            {earlierWork.tools.map((t) => <li key={t} className="rounded border border-border bg-surface-light px-2 py-0.5 text-cyan">{t}</li>)}
+          </ul>
         </Section>
 
         <Section id="homelab" title="homelab" command="tree ~/homelab" heading="The platform I run at home">
