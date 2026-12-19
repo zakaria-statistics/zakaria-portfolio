@@ -110,7 +110,7 @@ export const lab = {
   cluster: [
     { name: "Entry", items: ["Traefik", "cert-manager", "MetalLB"] },
     { name: "Delivery", items: ["Argo CD", "Helm"] },
-    { name: "Secrets", items: ["Vault", "Infisical"] },
+    { name: "Secrets", items: ["Infisical", "Vault (learning)"] },
     { name: "Observability", items: ["Prometheus", "Grafana", "Loki", "Beyla"] },
     { name: "Applications", items: ["Vikunja", "Kafka"] },
   ],

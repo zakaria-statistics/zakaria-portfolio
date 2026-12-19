@@ -82,7 +82,7 @@ export default function Home() {
         </Section>
 
         <Section id="release" title="release" command="./release --explain" heading="How a release moves">
-          <p className="mt-3 mb-8 text-text-dim">Pick a stage to see what happens there and which tools I use.</p>
+          <p className="mt-3 mb-8 text-text-dim">Pick a stage to see what happens there and which tools I use. Some checks repeat, and some run after a deployment.</p>
           <Pipeline />
         </Section>
 

@@ -55,7 +55,7 @@ export default function Pipeline() {
             onClick={() => setActive(i)}
             style={{ "--i": i } as CSSProperties}
           >
-            <span className="mark" aria-hidden="true">✓</span>
+            <span className="mark" aria-hidden="true">{i + 1}</span>
             {s.name.toLowerCase()}
           </button>
         ))}
