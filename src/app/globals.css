@@ -53,18 +53,3 @@
   html { scroll-behavior: auto; }
   .cursor-blink, .typed, .stages button::before { animation: none !important; }
 }
-
-/* Articles, written in Markdown */
-.prose { margin-top: 2rem; max-width: 72ch; }
-.prose > * + * { margin-top: 1.15rem; }
-.prose h2 { margin-top: 2.75rem; color: var(--color-purple); font-weight: 700; font-size: 1.3rem; }
-.prose h2::before { content: "## " / ""; }
-.prose a { color: var(--color-cyan); text-decoration: underline; text-underline-offset: 4px; }
-.prose a:hover { color: var(--color-green); }
-.prose code { color: var(--color-orange); }
-.prose pre { overflow-x: auto; padding: 1.1rem 1.25rem; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-bg); font-size: 0.875rem; line-height: 1.5; }
-.prose pre code { color: var(--color-text); }
-.prose ul { display: grid; gap: 0.5rem; padding-left: 1.5rem; list-style: "- "; }
-.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
-.prose th, .prose td { padding: 0.5rem 1.5rem 0.5rem 0; text-align: left; border-bottom: 1px solid var(--color-border); }
-.prose th { color: var(--color-yellow); }

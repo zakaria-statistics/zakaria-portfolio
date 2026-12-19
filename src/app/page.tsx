@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import Navbar from "@/components/Navbar";
-import PostList from "@/components/PostList";
 import Pipeline from "@/components/Pipeline";
 import TerminalWindow from "@/components/TerminalWindow";
 import { courses, earlierWork, education, hero, lab, learning, projects, site, work } from "@/data/content";
@@ -24,6 +23,7 @@ function Links() {
       <a className="rounded bg-green px-5 py-2.5 font-bold text-bg hover:bg-cyan transition-colors" href={`mailto:${site.email}`}>Email me</a>
       <a className={link} href={site.linkedin}>LinkedIn</a>
       <a className={link} href={site.github}>GitHub</a>
+      <a className={link} href={site.blog}>Blog</a>
     </p>
   );
 }
@@ -123,10 +123,6 @@ export default function Home() {
           </ul>
         </Section>
 
-        <Section id="blog" title="blog" command="ls ~/blog" heading="Problems I solved at home">
-          <PostList />
-        </Section>
-
         <Section id="learning" title="learning" command="cat learning.md" heading="What I’m learning">
           <p className="mt-3 max-w-[68ch] text-text-dim">{learning.intro}</p>
           <ul className="mt-6 space-y-1">
@@ -144,7 +140,7 @@ export default function Home() {
             </div>
             <div>
               <h3 className="text-yellow font-bold">Courses</h3>
-              <ul className="mt-3 space-y-1 text-sm text-text-dim">{courses.map((c) => <li key={c}>{c}</li>)}</ul>
+              <ul className="mt-3 space-y-1 text-sm text-text-dim">{courses.map((c) => <li key={c.name}>{c.file ? <a className={link} href={`/certificates/${c.file}`}>{c.name}</a> : c.name}</li>)}</ul>
             </div>
           </div>
         </Section>

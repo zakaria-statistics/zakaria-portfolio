@@ -7,6 +7,7 @@ export const site = {
   location: "Casablanca, Morocco",
   email: "zakariaelmoumnaoui96@gmail.com",
   github: "https://github.com/zakaria-statistics",
+  blog: "https://infra-ia.com",
   linkedin: "https://www.linkedin.com/in/zakariaelmoumnaoui/",
 };
 
@@ -15,7 +16,7 @@ export const navLinks = [
   { label: "~/work", href: "/#work" },
   { label: "~/homelab", href: "/#homelab" },
   { label: "~/projects", href: "/#projects" },
-  { label: "~/blog", href: "/blog" },
+  { label: "~/blog", href: "https://infra-ia.com" },
   { label: "~/learning", href: "/#learning" },
   { label: "~/contact", href: "/#contact" },
 ];
@@ -185,10 +186,12 @@ export const education = [
   { title: "Bachelor’s in Mathematics and Statistics", place: "Faculty of Sciences Semlalia, Marrakech", year: "2014–2020" },
 ];
 
-export const courses = [
-  "Kubernetes and OpenShift (IBM, 2023)",
-  "Docker Essentials (IBM, 2023)",
-  "Kubernetes (KodeKloud, 2023)",
-  "Networking Basics (Cisco, 2022)",
-  "Linux Unhatched (Cisco, 2022)",
+// "file" is the certificate in public/certificates, when there is one.
+export const courses: { name: string; file?: string }[] = [
+  { name: "Containers, Kubernetes and OpenShift (IBM, 2023)", file: "kube_cert.pdf" },
+  { name: "Docker Essentials (IBM, 2023)", file: "docker_cert.pdf" },
+  { name: "SQL and Relational Databases (IBM)", file: "sql_cert.pdf" },
+  { name: "Networking Essentials (Cisco, 2022)", file: "networking_cert.pdf" },
+  { name: "Linux Unhatched (Cisco, 2022)", file: "linux_cert.pdf" },
+  { name: "Kubernetes (KodeKloud, 2023)" },
 ];
