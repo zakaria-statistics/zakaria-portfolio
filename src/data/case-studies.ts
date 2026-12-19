@@ -43,7 +43,7 @@ export const caseStudies: CaseStudy[] = [
                   fix it, dismiss it, or accept it for a limited time`,
     },
     decisions: [
-      { title: "Fast checks first", text: "A pull request only runs the quick scans. The full set runs on the release branch, so developers get an answer before they move on." },
+      { title: "Fast checks first", text: "A pull request only runs the quick scans, so developers get an answer before they move on. The full set runs later, on the release branch." },
       { title: "Scan unchanged code every week", text: "The code may be the same, but the list of known vulnerabilities is not." },
       { title: "Two passes on the running application", text: "A short ZAP scan gives a quick result after deployment. A deeper one runs in the background and does not hold up the release." },
       { title: "Exceptions expire", text: "An accepted risk needs a written reason, an owner and an end date." },
@@ -124,6 +124,6 @@ export const caseStudies: CaseStudy[] = [
       "The client provided the VPN and managed its own infrastructure.",
       "Terraform and AKS were design work here. I practise both in my own labs.",
     ],
-    tools: ["Azure networking", "Private Endpoint", "Private DNS", "Azure Blob Storage", "MinIO", "Terraform"],
+    tools: ["Azure Blob Storage", "MinIO", "Azure networking (design)", "Private Endpoint and DNS (design)", "Terraform (design)"],
   },
 ];

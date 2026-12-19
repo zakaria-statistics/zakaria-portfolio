@@ -22,7 +22,7 @@ export const navLinks = [
 ];
 
 export const hero = {
-  headline: "I help take applications from commit to production, with security checks along the way.",
+  headline: "I build delivery pipelines with testing and security checks built in.",
   intro:
     "I’m a cloud and DevSecOps engineer in Casablanca, with a background in mathematics and big data. I’ve worked in DevOps since 2022, and at We Are Beebay since February 2024, delivering business applications for a large retail client.",
   facts: [
@@ -58,7 +58,7 @@ export const stages: Stage[] = [
   {
     id: "secure",
     name: "Secure",
-    summary: "Scanners check the code, its dependencies, secrets, configuration and the running application. People decide what each finding means.",
+    summary: "On a pilot application, scanners check the code, its dependencies, secrets, configuration and the running application. The team decides what each finding means.",
     work: ["CodeQL, SonarQube", "Trivy, Dependabot", "Gitleaks", "OWASP ZAP", "DefectDojo"],
     lab: [],
   },
@@ -72,7 +72,7 @@ export const stages: Stage[] = [
   {
     id: "deploy",
     name: "Deploy",
-    summary: "At work I deploy application workloads to a Kubernetes cluster the client runs. At home I run the cluster too.",
+    summary: "At work I have helped deploy application workloads to a Kubernetes cluster the client runs. At home I run the cluster too.",
     work: ["Kubernetes workloads", "Docker Compose", "Ansible", "NGINX"],
     lab: ["kubeadm", "Helm", "Argo CD", "Traefik", "Terraform"],
   },
