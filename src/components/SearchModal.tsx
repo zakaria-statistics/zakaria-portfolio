@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { earlierWork, navLinks, projects, stages, work } from "@/data/content";
+import { caseStudies } from "@/data/case-studies";
+import { earlierWork, navLinks, projects, stages } from "@/data/content";
 
 interface SearchResult {
   id: string;
@@ -25,7 +26,7 @@ function buildIndex(): SearchResult[] {
     ...stages.flatMap((s) =>
       [...s.work, ...s.lab].map((item) => ({ id: `skill-${s.id}-${item}`, type: "skill" as const, name: item, subtitle: s.name, href: "/#release" })),
     ),
-    ...work.projects.map((w) => ({ id: `work-${w.title}`, type: "experience" as const, name: w.title, subtitle: work.company, href: "/#work" })),
+    ...caseStudies.map((c) => ({ id: `work-${c.slug}`, type: "experience" as const, name: c.title, subtitle: c.tools.join(", "), href: `/work/${c.slug}` })),
     { id: "work-earlier", type: "experience", name: earlierWork.company, subtitle: earlierWork.tools.join(", "), href: "/#work" },
   ];
 }

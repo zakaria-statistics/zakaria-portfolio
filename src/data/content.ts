@@ -2,7 +2,7 @@
 
 export const site = {
   name: "Zakaria El Moumnaoui",
-  role: "DevSecOps and Cloud Engineer",
+  role: "Cloud and DevSecOps Engineer",
   url: "https://zak.infra-ia.com",
   location: "Casablanca, Morocco",
   email: "zakariaelmoumnaoui96@gmail.com",
@@ -12,8 +12,8 @@ export const site = {
 };
 
 export const navLinks = [
-  { label: "~/release", href: "/#release" },
   { label: "~/work", href: "/#work" },
+  { label: "~/release", href: "/#release" },
   { label: "~/homelab", href: "/#homelab" },
   { label: "~/projects", href: "/#projects" },
   { label: "~/blog", href: "https://infra-ia.com" },
@@ -24,7 +24,7 @@ export const navLinks = [
 export const hero = {
   headline: "I help take applications from commit to production, with security checks along the way.",
   intro:
-    "I’m Zakaria, a DevSecOps and cloud engineer in Casablanca. I’ve worked in DevOps since 2022, and at We Are Beebay since February 2024, delivering business applications for a large retail client.",
+    "I’m a cloud and DevSecOps engineer in Casablanca, with a background in mathematics and big data. I’ve worked in DevOps since 2022, and at We Are Beebay since February 2024, delivering business applications for a large retail client.",
   facts: [
     { key: "location", value: "Casablanca, Morocco" },
     { key: "languages", value: "English, French" },
@@ -44,28 +44,28 @@ export const stages: Stage[] = [
   {
     id: "build",
     name: "Build",
-    summary: "Every commit becomes a container image the same way, whoever pushed it.",
-    work: ["Docker", "GitLab CI", "GitHub Actions", "Jenkins"],
+    summary: "Pipelines build the application and package it as a container image.",
+    work: ["GitHub Actions", "GitLab CI", "Docker"],
     lab: [],
   },
   {
     id: "test",
     name: "Test",
-    summary: "Automated tests run before anyone spends time checking a release by hand.",
-    work: ["Automated tests in CI", "Test environment on VMs"],
+    summary: "API tests run in a temporary environment with fresh data. After deployment, the tests run again on staging.",
+    work: ["Cucumber", "REST Assured", "Selenium"],
     lab: [],
   },
   {
     id: "secure",
     name: "Secure",
-    summary: "Scanners look at the code and its dependencies, then the findings get sorted so people fix the right ones first.",
-    work: ["Security checks in CI", "SonarQube quality gates"],
-    lab: ["SpotBugs", "Dependency-Check", "Gitleaks", "OWASP ZAP"],
+    summary: "Scanners check the code, its dependencies, secrets, configuration and the running application. People decide what each finding means.",
+    work: ["CodeQL, SonarQube", "Trivy, Dependabot", "Gitleaks", "OWASP ZAP", "DefectDojo"],
+    lab: [],
   },
   {
     id: "accept",
     name: "Accept",
-    summary: "The client tries the release in an acceptance environment and decides whether it goes out.",
+    summary: "The business checks the release in an acceptance environment before it moves on.",
     work: ["Docker Compose on VMs", "Release qualification"],
     lab: [],
   },
@@ -73,44 +73,23 @@ export const stages: Stage[] = [
     id: "deploy",
     name: "Deploy",
     summary: "At work I deploy application workloads to a Kubernetes cluster the client runs. At home I run the cluster too.",
-    work: ["Kubernetes workloads", "NGINX", "Ansible"],
+    work: ["Kubernetes workloads", "Docker Compose", "Ansible", "NGINX"],
     lab: ["kubeadm", "Helm", "Argo CD", "Traefik", "Terraform"],
   },
   {
     id: "observe",
     name: "Observe",
     summary: "Metrics, logs and network traffic show whether the release is healthy. I practise this on my own cluster.",
-    work: [],
+    work: ["Linux, network and SQL Server diagnosis"],
     lab: ["Prometheus", "Grafana", "Loki", "Beyla (eBPF)"],
   },
 ];
 
 export const work = {
   company: "We Are Beebay",
-  role: "DevSecOps and Cloud Engineer",
+  role: "Cloud and DevSecOps Engineer",
   period: "February 2024 to today",
-  intro:
-    "One large retail client, three connected pieces of work: where the applications run, how they are modernised, and how they ship.",
-  projects: [
-    {
-      title: "Azure hosting",
-      problem: "The applications needed hosting with separate environments and controlled access.",
-      part: "I assessed isolation, network flows and access needs, contributed to the Azure connectivity, and contributed to moving object storage from MinIO to Azure Blob Storage.",
-      tools: ["Azure", "Azure Blob Storage", "MinIO"],
-    },
-    {
-      title: "Application modernisation",
-      problem: "A legacy .NET application was rebuilt with Spring Boot and Next.js, and two new applications were added.",
-      part: "I worked on container delivery to the test and acceptance environments, the move from GitLab CI to GitHub Actions, release qualification, and workload deployment on the client’s Kubernetes cluster.",
-      tools: ["Docker Compose", "GitHub Actions", "GitLab CI", "Kubernetes", "SQL Server"],
-    },
-    {
-      title: "Delivery standards",
-      problem: "Several applications and repositories need one consistent way to build, check and release.",
-      part: "The goal is reusable workflows, the same quality and security controls everywhere, and a clear record of which version was approved.",
-      tools: ["GitHub Actions"],
-    },
-  ],
+  intro: "One large retail client, three connected pieces of work. Each one has its own page: the problem, my part, the decisions and the limits.",
 };
 
 export const earlierWork = {
@@ -118,11 +97,11 @@ export const earlierWork = {
   role: "DevOps Engineer",
   period: "2022 to 2024",
   points: [
-    "Built Jenkins pipelines for Spring Boot and Next.js applications, with SonarQube quality gates that stopped builds below the standard.",
-    "Kept test environments consistent with Ansible and Vagrant.",
-    "Set up NGINX reverse proxies with Let’s Encrypt certificates that renew automatically.",
+    "Built GitHub Actions pipelines.",
+    "Kept environments consistent with Ansible, and deployed with Docker Compose.",
+    "Set up HTTPS with NGINX, and diagnosed Linux and network problems.",
   ],
-  tools: ["Jenkins", "SonarQube", "Ansible", "Vagrant", "NGINX"],
+  tools: ["GitHub Actions", "Ansible", "Docker Compose", "NGINX", "Linux"],
 };
 
 export const lab = {

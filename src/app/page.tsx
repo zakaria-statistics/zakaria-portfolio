@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Pipeline from "@/components/Pipeline";
 import TerminalWindow from "@/components/TerminalWindow";
+import { caseStudies } from "@/data/case-studies";
 import { courses, earlierWork, education, hero, lab, learning, projects, site, work } from "@/data/content";
 
 const link = "text-cyan underline decoration-border underline-offset-4 hover:text-green hover:decoration-green transition-colors";
@@ -56,27 +58,19 @@ export default function Home() {
           </TerminalWindow>
         </section>
 
-        <Section id="release" title="release" command="./release --explain" heading="How a release moves">
-          <p className="mt-3 mb-8 text-text-dim">Pick a stage to see what happens there and which tools I use.</p>
-          <Pipeline />
-        </Section>
-
         <Section id="work" title="work" command="cat /var/log/career.log" heading="Work">
           <h3 className="mt-5 text-green font-bold text-xl">{work.company}</h3>
           <p className="mt-1"><span className="text-yellow">[{work.period}]</span> <span className="text-blue">{work.role}</span></p>
           <p className="mt-4 max-w-[68ch] text-text-dim">{work.intro}</p>
-          <div className="mt-8 space-y-9 border-l-2 border-border pl-5 sm:pl-7">
-            {work.projects.map((p) => (
-              <article key={p.title}>
-                <h4 className="text-cyan font-bold text-lg">{p.title}</h4>
-                <p className="mt-2 max-w-[68ch] text-text-dim">{p.problem}</p>
-                <p className="mt-2 max-w-[68ch]">{p.part}</p>
-                <ul className="mt-3 flex flex-wrap gap-2 text-sm" aria-label="Tools">
-                  {p.tools.map((t) => <li key={t} className="rounded border border-border bg-surface-light px-2 py-0.5 text-cyan">{t}</li>)}
-                </ul>
-              </article>
+          <ul className="mt-7 divide-y divide-border border-y border-border">
+            {caseStudies.map((c) => (
+              <li key={c.slug} className="py-6">
+                <h4 className="font-bold text-lg"><Link className={link} href={`/work/${c.slug}`}>{c.title}</Link></h4>
+                <p className="mt-2 max-w-[72ch]">{c.summary}</p>
+                <p className="mt-2 text-sm text-text-dim">{c.tools.slice(0, 5).join(", ")}</p>
+              </li>
             ))}
-          </div>
+          </ul>
           <h3 className="mt-14 text-green font-bold text-xl">{earlierWork.company}</h3>
           <p className="mt-1"><span className="text-yellow">[{earlierWork.period}]</span> <span className="text-blue">{earlierWork.role}</span></p>
           <ul className="mt-4 space-y-2 max-w-[72ch]">
@@ -85,6 +79,11 @@ export default function Home() {
           <ul className="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Tools">
             {earlierWork.tools.map((t) => <li key={t} className="rounded border border-border bg-surface-light px-2 py-0.5 text-cyan">{t}</li>)}
           </ul>
+        </Section>
+
+        <Section id="release" title="release" command="./release --explain" heading="How a release moves">
+          <p className="mt-3 mb-8 text-text-dim">Pick a stage to see what happens there and which tools I use.</p>
+          <Pipeline />
         </Section>
 
         <Section id="homelab" title="homelab" command="tree ~/homelab" heading="The platform I run at home">
@@ -146,7 +145,7 @@ export default function Home() {
         </Section>
 
         <Section id="contact" title="contact" command="mail zakaria" heading="Hiring, or want to compare notes?">
-          <p className="mt-3 max-w-[68ch] text-text-dim">I’m looking for DevSecOps, cloud and platform roles.</p>
+          <p className="mt-3 max-w-[68ch] text-text-dim">I’m looking for cloud, DevSecOps and platform roles.</p>
           <Links />
         </Section>
       </main>
