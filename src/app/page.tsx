@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Navbar from "@/components/Navbar";
+import PostList from "@/components/PostList";
 import Pipeline from "@/components/Pipeline";
 import TerminalWindow from "@/components/TerminalWindow";
 import { courses, education, hero, lab, learning, projects, site, work } from "@/data/content";
@@ -17,13 +18,12 @@ function Section({ id, title, command, heading, children }: { id: string; title:
   );
 }
 
-function Links({ blog = false }: { blog?: boolean }) {
+function Links() {
   return (
     <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
       <a className="rounded bg-green px-5 py-2.5 font-bold text-bg hover:bg-cyan transition-colors" href={`mailto:${site.email}`}>Email me</a>
       <a className={link} href={site.linkedin}>LinkedIn</a>
       <a className={link} href={site.github}>GitHub</a>
-      {blog && <a className={link} href={site.blog}>Blog</a>}
     </p>
   );
 }
@@ -114,6 +114,10 @@ export default function Home() {
           </ul>
         </Section>
 
+        <Section id="blog" title="blog" command="ls ~/blog" heading="Problems I solved at home">
+          <PostList />
+        </Section>
+
         <Section id="learning" title="learning" command="cat learning.md" heading="What I’m learning">
           <p className="mt-3 max-w-[68ch] text-text-dim">{learning.intro}</p>
           <ul className="mt-6 space-y-1">
@@ -138,7 +142,7 @@ export default function Home() {
 
         <Section id="contact" title="contact" command="mail zakaria" heading="Hiring, or want to compare notes?">
           <p className="mt-3 max-w-[68ch] text-text-dim">I’m looking for DevSecOps, cloud and platform roles.</p>
-          <Links blog />
+          <Links />
         </Section>
       </main>
     </>

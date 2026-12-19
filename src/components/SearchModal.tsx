@@ -21,11 +21,11 @@ const TYPE_COLOR: Record<SearchResult["type"], string> = {
 function buildIndex(): SearchResult[] {
   return [
     ...navLinks.map((l) => ({ id: l.href, type: "section" as const, name: l.label, subtitle: "section", href: l.href })),
-    ...projects.map((p) => ({ id: `project-${p.name}`, type: "project" as const, name: p.name, subtitle: p.tools, href: "#projects" })),
+    ...projects.map((p) => ({ id: `project-${p.name}`, type: "project" as const, name: p.name, subtitle: p.tools, href: "/#projects" })),
     ...stages.flatMap((s) =>
-      [...s.work, ...s.lab].map((item) => ({ id: `skill-${s.id}-${item}`, type: "skill" as const, name: item, subtitle: s.name, href: "#release" })),
+      [...s.work, ...s.lab].map((item) => ({ id: `skill-${s.id}-${item}`, type: "skill" as const, name: item, subtitle: s.name, href: "/#release" })),
     ),
-    ...work.projects.map((w) => ({ id: `work-${w.title}`, type: "experience" as const, name: w.title, subtitle: work.company, href: "#work" })),
+    ...work.projects.map((w) => ({ id: `work-${w.title}`, type: "experience" as const, name: w.title, subtitle: work.company, href: "/#work" })),
   ];
 }
 
@@ -83,9 +83,10 @@ export default function SearchModal({ onClose }: SearchModalProps) {
   const navigate = useCallback(
     (result: SearchResult) => {
       onClose();
-      setTimeout(() => {
-        document.querySelector(result.href)?.scrollIntoView({ behavior: "smooth" });
-      }, 50);
+      const [, hash] = result.href.split("#");
+      const target = hash && document.getElementById(hash);
+      if (target) setTimeout(() => target.scrollIntoView(), 50);
+      else window.location.assign(result.href);
     },
     [onClose]
   );

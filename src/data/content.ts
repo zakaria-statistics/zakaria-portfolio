@@ -8,16 +8,16 @@ export const site = {
   email: "zakariaelmoumnaoui96@gmail.com",
   github: "https://github.com/zakaria-statistics",
   linkedin: "https://www.linkedin.com/in/zakariaelmoumnaoui/",
-  blog: "https://infra-ia.com",
 };
 
 export const navLinks = [
-  { label: "~/release", href: "#release" },
-  { label: "~/work", href: "#work" },
-  { label: "~/homelab", href: "#homelab" },
-  { label: "~/projects", href: "#projects" },
-  { label: "~/learning", href: "#learning" },
-  { label: "~/contact", href: "#contact" },
+  { label: "~/release", href: "/#release" },
+  { label: "~/work", href: "/#work" },
+  { label: "~/homelab", href: "/#homelab" },
+  { label: "~/projects", href: "/#projects" },
+  { label: "~/blog", href: "/blog" },
+  { label: "~/learning", href: "/#learning" },
+  { label: "~/contact", href: "/#contact" },
 ];
 
 export const hero = {
@@ -128,32 +128,32 @@ export const projects = [
   {
     name: "python-reports",
     text: "Turns the output of several security scanners into one prioritised list of fixes, using a language model.",
-    tools: "Python, SonarQube, SpotBugs, GitLab CI",
+    tools: "Python, GitLab CI, SonarQube, SpotBugs, Gitleaks",
   },
   {
     name: "azure-policies",
     text: "Terraform modules for Azure with separate dev and prod, remote state, Key Vault secrets and custom policies.",
-    tools: "Terraform, Azure Policy",
+    tools: "Terraform, Azure Policy, Key Vault",
   },
   {
-    name: "IDP-ecosystem",
-    text: "Includes a question-answering app over documents, from its Dockerfile to a gated deploy and a Grafana dashboard.",
-    tools: "Spring AI, GitHub Actions, Grafana",
+    name: "ansible-config-project",
+    text: "Builds a Kubernetes cluster from bare machines: system setup, containerd, control plane, then workers.",
+    tools: "Ansible, kubeadm, containerd",
   },
   {
-    name: "sre-stack-kube",
-    text: "A metrics and logs stack written as plain Kubernetes manifests, without a ready-made chart.",
-    tools: "Kubernetes, Prometheus, Loki",
+    name: "gitops-vault",
+    text: "Argo CD watches this repository and keeps Vault and Kafka in the cluster matching it. A lab, with Vault in dev mode.",
+    tools: "Argo CD, Helm, Vault, Kafka",
   },
   {
     name: "security-networking",
-    text: "Notes and tools on how packets move through iptables and Kubernetes.",
-    tools: "Linux, iptables, Kubernetes",
+    text: "Labs and notes on how packets move through iptables and Kubernetes, with scripts that compare a machine before and after a change.",
+    tools: "Linux, iptables, Kubernetes, Bash",
   },
   {
     name: "docai",
     text: "A command-line tool to search, summarise and chat with documents using local models.",
-    tools: "Python, LangChain, Ollama",
+    tools: "Python, LangChain, Ollama, ChromaDB",
   },
 ];
 

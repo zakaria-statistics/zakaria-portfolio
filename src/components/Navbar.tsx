@@ -25,7 +25,7 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur-md text-sm">
         <div className="max-w-5xl mx-auto flex items-center gap-3 px-4 py-3">
-          <a href="#hero" className="text-green font-bold mr-auto">
+          <a href="/#hero" className="text-green font-bold mr-auto">
             zakaria@portfolio<span className="cursor-blink" aria-hidden="true">_</span>
           </a>
           <nav aria-label="Sections" className="hidden lg:flex gap-5 mr-3">
