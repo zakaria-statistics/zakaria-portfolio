@@ -1,15 +1,21 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { stages } from "@/data/content";
-import Window from "./Window";
 
-function Tools({ title, items }: { title: string; items: string[] }) {
+function Tools({ title, color, items }: { title: string; color: string; items: string[] }) {
   if (items.length === 0) return null;
   return (
     <div>
-      <h3>{title}</h3>
-      <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+      <h3 className={`${color} font-bold`}>{title}</h3>
+      <ul className="mt-2 text-sm">
+        {items.map((item, i) => (
+          <li key={item} className="flex gap-2">
+            <span className="text-text-dim" aria-hidden="true">{i === items.length - 1 ? "└──" : "├──"}</span>
+            {item}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -20,12 +26,12 @@ export default function Pipeline() {
   const stage = stages[active];
 
   function onKeyDown(e: KeyboardEvent) {
-    const last = stages.length - 1;
+    const n = stages.length;
     const next =
-      e.key === "ArrowRight" ? (active === last ? 0 : active + 1)
-      : e.key === "ArrowLeft" ? (active === 0 ? last : active - 1)
+      e.key === "ArrowRight" ? (active + 1) % n
+      : e.key === "ArrowLeft" ? (active + n - 1) % n
       : e.key === "Home" ? 0
-      : e.key === "End" ? last
+      : e.key === "End" ? n - 1
       : null;
     if (next === null) return;
     e.preventDefault();
@@ -34,7 +40,7 @@ export default function Pipeline() {
   }
 
   return (
-    <Window title="How a release moves" className="pipeline">
+    <>
       <div className="stages" role="tablist" aria-label="Release stages" onKeyDown={onKeyDown}>
         {stages.map((s, i) => (
           <button
@@ -47,22 +53,26 @@ export default function Pipeline() {
             aria-controls="stage-panel"
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            style={{ "--i": i } as React.CSSProperties}
+            style={{ "--i": i } as CSSProperties}
           >
-            <span className="dot" aria-hidden="true">
-              <svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg>
-            </span>
-            {s.name}
+            <span className="mark" aria-hidden="true">✓</span>
+            {s.name.toLowerCase()}
           </button>
         ))}
       </div>
-      <div className="stage-panel" id="stage-panel" role="tabpanel" aria-labelledby={`tab-${stage.id}`} tabIndex={0}>
+      <div
+        id="stage-panel"
+        role="tabpanel"
+        aria-labelledby={`tab-${stage.id}`}
+        tabIndex={0}
+        className="mt-6 grid gap-8 md:grid-cols-2 rounded-lg border border-border bg-bg p-5 sm:p-6 min-h-[25rem] sm:min-h-[19rem] md:min-h-[14.5rem] content-start"
+      >
         <p>{stage.summary}</p>
-        <div className="tools">
-          <Tools title="At work" items={stage.work} />
-          <Tools title="Homelab and learning" items={stage.lab} />
+        <div className="grid gap-6 sm:grid-cols-2 content-start">
+          <Tools title="at work" color="text-green" items={stage.work} />
+          <Tools title="homelab, learning" color="text-yellow" items={stage.lab} />
         </div>
       </div>
-    </Window>
+    </>
   );
 }

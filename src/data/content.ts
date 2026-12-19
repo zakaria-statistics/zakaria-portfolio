@@ -11,10 +11,24 @@ export const site = {
   blog: "https://infra-ia.com",
 };
 
+export const navLinks = [
+  { label: "~/release", href: "#release" },
+  { label: "~/work", href: "#work" },
+  { label: "~/homelab", href: "#homelab" },
+  { label: "~/projects", href: "#projects" },
+  { label: "~/learning", href: "#learning" },
+  { label: "~/contact", href: "#contact" },
+];
+
 export const hero = {
   headline: "I help take applications from commit to production, with security checks along the way.",
   intro:
-    "I’m Zakaria, a DevSecOps and cloud engineer in Casablanca. I’ve worked at We Are Beebay since February 2024, delivering business applications for a large retail client. I’m open to new roles, in Casablanca or remote.",
+    "I’m Zakaria, a DevSecOps and cloud engineer in Casablanca. I’ve worked at We Are Beebay since February 2024, delivering business applications for a large retail client.",
+  facts: [
+    { key: "location", value: "Casablanca, Morocco" },
+    { key: "languages", value: "English, French" },
+    { key: "status", value: "Open to new roles, in Casablanca or remote" },
+  ],
 };
 
 export interface Stage {
