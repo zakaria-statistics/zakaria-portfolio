@@ -16,7 +16,6 @@ export const navLinks = [
   { label: "~/release", href: "/#release" },
   { label: "~/homelab", href: "/#homelab" },
   { label: "~/projects", href: "/#projects" },
-  { label: "~/blog", href: "https://infra-ia.com" },
   { label: "~/learning", href: "/#learning" },
   { label: "~/contact", href: "/#contact" },
 ];
