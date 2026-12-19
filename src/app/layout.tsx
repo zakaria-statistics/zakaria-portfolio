@@ -1,49 +1,31 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { siteConfig } from "@/data/loaders";
+import { hero, site } from "@/data/content";
 
-const title = `${siteConfig.fullName} — ${siteConfig.role}`;
-const description = `Portfolio of ${siteConfig.fullName} — ${siteConfig.role} specializing in ${siteConfig.focus}.`;
+const title = `${site.name}, ${site.role}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.website),
+  metadataBase: new URL(site.url),
   title,
-  description,
-  openGraph: {
-    title,
-    description,
-    url: siteConfig.website,
-    siteName: siteConfig.fullName,
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
+  description: hero.intro,
+  alternates: { canonical: "/" },
+  openGraph: { title, description: hero.intro, url: site.url, siteName: site.name, locale: "en_US", type: "website" },
+  twitter: { card: "summary", title, description: hero.intro },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#000000",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f2f4f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="antialiased">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
