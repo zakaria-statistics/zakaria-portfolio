@@ -26,7 +26,8 @@ export const caseStudies: CaseStudy[] = [
       "New vulnerabilities are also published between releases, so a version that was clean on Monday may not be clean on Thursday.",
     ],
     contribution: [
-      "Worked in the DevSecOps team that added the checks to the pilot’s delivery pipeline and keeps them running.",
+      "Set up the scanners on the pilot: CodeQL and SonarQube for code, Trivy and Dependabot for dependencies and images, Gitleaks for secrets, and OWASP ZAP for the running application.",
+      "Wrote the GitHub Actions workflows that run them, and set up DefectDojo to collect the results.",
       "Sorted findings in DefectDojo with the team, and checked the fixes by running the same scan again.",
       "Wrote a proposal for sending only approved source files to a client repository, with the write access isolated in one protected job.",
     ],
