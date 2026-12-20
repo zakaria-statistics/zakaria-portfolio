@@ -95,7 +95,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "security-pilot",
     title: "Security checks inside the delivery pipeline",
-    summary: "Tests can pass while a container runs as root. Our team added security checks to a pilot application, and a clear way to decide what each finding means.",
+    summary: "Tests can pass while a container runs as root. I implemented a DevSecOps initiative on a pilot application: security checks in the pipeline, and a clear way to decide what each finding means.",
     status: "Running on a pilot application. A shared platform for other applications has started.",
     problem: [
       "A release can pass every functional test and still carry a vulnerable library, a leaked key or a container with too many rights.",
