@@ -61,7 +61,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <h1 className="text-3xl sm:text-4xl font-bold text-green max-w-[28ch] text-balance">{study.title}</h1>
           <p className="mt-5 max-w-[68ch] text-lg">{study.summary}</p>
           <dl className="mt-6 space-y-1">
-            <div><dt className="inline text-yellow">where</dt><span className="text-text-dim">=</span><dd className="inline text-orange">&quot;{work.company}, for a large retail client&quot;</dd></div>
+            <div><dt className="inline text-yellow">where</dt><span className="text-text-dim">=</span><dd className="inline text-orange">&quot;{work.company}, for a major retail group&quot;</dd></div>
             <div><dt className="inline text-yellow">status</dt><span className="text-text-dim">=</span><dd className="inline text-orange">&quot;{study.status}&quot;</dd></div>
           </dl>
           <Part title="The problem">{study.problem.map((t) => <p key={t}>{t}</p>)}</Part>

@@ -16,44 +16,38 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "security-pilot",
-    title: "Security checks inside the delivery pipeline",
-    summary: "Tests can pass while a container runs as root. Our team added security checks to a pilot application, and a clear way to decide what each finding means.",
-    status: "Running on a pilot application. A shared platform for other applications has started.",
+    slug: "azure-foundation",
+    title: "Private Azure access for business applications",
+    summary: "Applications need databases and storage without exposing them to the internet. I contributed to the network design and to moving file storage to Azure.",
+    status: "Storage move: contributed. Network: target design, not a description of what is deployed.",
     problem: [
-      "A release can pass every functional test and still carry a vulnerable library, a leaked key or a container with too many rights.",
-      "We met this on the pilot: a configuration scan showed a container set to start as root. The image now uses a dedicated account without those rights.",
-      "New vulnerabilities are also published between releases, so a version that was clean on Monday may not be clean on Thursday.",
+      "Several applications needed predictable access to databases, file storage and shared services, with production kept apart from everything else.",
+      "Engineers and pipelines also needed access, without opening services to everyone.",
     ],
     contribution: [
-      "Set up the scanners on the pilot: CodeQL and SonarQube for code, Dependabot and Trivy for dependencies, Trivy again for configuration and built images, Gitleaks for secrets, and OWASP ZAP for the running API.",
-      "Wrote the GitHub Actions workflows that run them, and set up DefectDojo to collect the results.",
-      "Sorted findings in DefectDojo with the team, and checked the fixes by running the same scan again.",
-      "Wrote a proposal for sending only approved source files to a client repository, with the write access isolated in one protected job.",
+      "Assessed isolation, network flow and access needs for the applications.",
+      "Contributed to a hub and spoke network design: separate networks, security rules, routing, private endpoints and private DNS.",
+      "Contributed to moving file storage from MinIO to Azure Blob Storage.",
+      "Designed an approach for Terraform network modules with remote state, and studied AKS as an option.",
     ],
     diagram: {
-      caption: "When each check runs. All results go to one place, and people decide.",
-      text: ` pull request     secrets, dependencies, code quality ──┐
- release branch   full code scan, config, SBOM ─────────┤
- every week       same scans on unchanged code ─────────┤
- staging          image scan, ZAP on the running app ───┤
-                                                        ▼
-                                                   DefectDojo
-                                                        │
-                                                        ▼
-                  fix it, dismiss it, or accept it for a limited time`,
+      caption: "The target design, simplified.",
+      text: ` engineers ──────► VPN ──► shared hub ──┬──► non-production
+                           firewall     │    apps, database, storage
+ private runner ─────────► private DNS  │
+                                        └──► production
+                                             apps, database, storage`,
     },
     decisions: [
-      { title: "Fast checks first", text: "A pull request only runs the quick scans, so developers get an answer before they move on. The full set runs later, on the release branch." },
-      { title: "Scan unchanged code every week", text: "The code may be the same, but the list of known vulnerabilities is not." },
-      { title: "Two passes on the running application", text: "A short ZAP scan gives a quick result after deployment. A deeper one runs in the background and reaches more URLs, without holding up the release. More URLs does not mean the same gain in security." },
-      { title: "Exceptions expire", text: "An accepted risk needs a written reason, an owner and an end date." },
+      { title: "Private endpoints with private DNS", text: "The normal storage name has to resolve to the private address from inside the network. If private DNS is wrong, the name may resolve to the public address or not at all." },
+      { title: "A working name is not working storage", text: "DNS, route, network rule and permission can each fail alone. The plan checks each one, then confirms that the application can read a file." },
+      { title: "Managing is not reading", text: "The right to manage a storage account in Azure does not by itself give the right to read its data." },
     ],
     limits: [
-      "A scanner cannot tell whether a user should be allowed to see a record. That still needs human review.",
-      "The controlled source delivery is a proposal, not something in use.",
+      "The client provided the VPN and managed its own infrastructure.",
+      "Terraform and AKS were design work here. I practise both in my own labs.",
     ],
-    tools: ["CodeQL", "SonarQube", "Trivy", "Dependabot", "Gitleaks", "OWASP ZAP", "CycloneDX", "DefectDojo", "GitHub Actions"],
+    tools: ["Azure Blob Storage", "MinIO", "Azure networking (design)", "Private Endpoint and DNS (design)", "Terraform (design)"],
   },
   {
     slug: "application-modernisation",
@@ -61,7 +55,7 @@ export const caseStudies: CaseStudy[] = [
     summary: "A legacy .NET application rebuilt alongside new ones. I worked on how they are built, tested, released and deployed.",
     status: "Delivered as a team, still evolving.",
     problem: [
-      "A large retail client was replacing a legacy .NET application with Spring Boot and Next.js, and adding new business applications.",
+      "A major retail group was replacing a legacy .NET application with Spring Boot and Next.js, and adding new business applications.",
       "The old behaviour had to survive the move, and every release had to be checked the same way before the business accepted it.",
     ],
     contribution: [
@@ -99,37 +93,43 @@ export const caseStudies: CaseStudy[] = [
     tools: ["GitHub Actions", "GitLab CI", "Docker Compose", "Kubernetes", "Cucumber", "REST Assured", "Selenium", "SQL Server", "Linux"],
   },
   {
-    slug: "azure-foundation",
-    title: "Private Azure access for business applications",
-    summary: "Applications need databases and storage without exposing them to the internet. I contributed to the network design and to moving file storage to Azure.",
-    status: "Storage move: contributed. Network: target design, not a description of what is deployed.",
+    slug: "security-pilot",
+    title: "Security checks inside the delivery pipeline",
+    summary: "Tests can pass while a container runs as root. Our team added security checks to a pilot application, and a clear way to decide what each finding means.",
+    status: "Running on a pilot application. A shared platform for other applications has started.",
     problem: [
-      "Several applications needed predictable access to databases, file storage and shared services, with production kept apart from everything else.",
-      "Engineers and pipelines also needed access, without opening services to everyone.",
+      "A release can pass every functional test and still carry a vulnerable library, a leaked key or a container with too many rights.",
+      "We met this on the pilot: a configuration scan showed a container set to start as root. The image now uses a dedicated account without those rights.",
+      "New vulnerabilities are also published between releases, so a version that was clean on Monday may not be clean on Thursday.",
     ],
     contribution: [
-      "Assessed isolation, network flow and access needs for the applications.",
-      "Contributed to a hub and spoke network design: separate networks, security rules, routing, private endpoints and private DNS.",
-      "Contributed to moving file storage from MinIO to Azure Blob Storage.",
-      "Designed an approach for Terraform network modules with remote state, and studied AKS as an option.",
+      "Set up the scanners on the pilot: CodeQL and SonarQube for code, Dependabot and Trivy for dependencies, Trivy again for configuration and built images, Gitleaks for secrets, and OWASP ZAP for the running API.",
+      "Wrote the GitHub Actions workflows that run them, and set up DefectDojo to collect the results.",
+      "Sorted findings in DefectDojo with the team, and checked the fixes by running the same scan again.",
+      "Wrote a proposal for sending only approved source files to a client repository, with the write access isolated in one protected job.",
     ],
     diagram: {
-      caption: "The target design, simplified.",
-      text: ` engineers ──────► VPN ──► shared hub ──┬──► non-production
-                           firewall     │    apps, database, storage
- private runner ─────────► private DNS  │
-                                        └──► production
-                                             apps, database, storage`,
+      caption: "When each check runs. All results go to one place, and people decide.",
+      text: ` pull request     secrets, dependencies, code quality ──┐
+ release branch   full code scan, config, SBOM ─────────┤
+ regularly        same scans on unchanged code ─────────┤
+ staging          image scan, ZAP on the running app ───┤
+                                                        ▼
+                                                   DefectDojo
+                                                        │
+                                                        ▼
+                  fix it, dismiss it, or accept it for a limited time`,
     },
     decisions: [
-      { title: "Private endpoints with private DNS", text: "The normal storage name has to resolve to the private address from inside the network. If private DNS is wrong, the name may resolve to the public address or not at all." },
-      { title: "A working name is not working storage", text: "DNS, route, network rule and permission can each fail alone. The plan checks each one, then confirms that the application can read a file." },
-      { title: "Managing is not reading", text: "The right to manage a storage account in Azure does not by itself give the right to read its data." },
+      { title: "Fast checks first", text: "A pull request only runs the quick scans, so developers get an answer before they move on. The full set runs later, on the release branch." },
+      { title: "Keep scanning unchanged code", text: "The code may be the same, but the list of known vulnerabilities is not." },
+      { title: "Two passes on the running application", text: "A short ZAP scan gives a quick result after deployment. A deeper one runs in the background and reaches more URLs, without holding up the release. More URLs does not mean the same gain in security." },
+      { title: "Exceptions expire", text: "An accepted risk needs a written reason, an owner and an end date." },
     ],
     limits: [
-      "The client provided the VPN and managed its own infrastructure.",
-      "Terraform and AKS were design work here. I practise both in my own labs.",
+      "A scanner cannot tell whether a user should be allowed to see a record. That still needs human review.",
+      "The controlled source delivery is a proposal, not something in use.",
     ],
-    tools: ["Azure Blob Storage", "MinIO", "Azure networking (design)", "Private Endpoint and DNS (design)", "Terraform (design)"],
+    tools: ["CodeQL", "SonarQube", "Trivy", "Dependabot", "Gitleaks", "OWASP ZAP", "CycloneDX", "DefectDojo", "GitHub Actions"],
   },
 ];

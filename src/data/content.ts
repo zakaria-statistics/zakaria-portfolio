@@ -23,7 +23,7 @@ export const navLinks = [
 export const hero = {
   headline: "I build delivery pipelines with testing and security checks built in.",
   intro:
-    "I’m a cloud and DevSecOps engineer in Casablanca, with a background in mathematics and big data. I’ve worked in DevOps since 2022, and at We Are Beebay since February 2024, delivering business applications for a large retail client.",
+    "I started in software development in 2022 and moved into DevOps at MTS System. Today at We Are Beebay, I help a major retail group design private Azure infrastructure, modernise business applications and build security checks into CI/CD pipelines.",
   facts: [
     { key: "location", value: "Casablanca, Morocco" },
     { key: "languages", value: "English, French" },
@@ -88,19 +88,19 @@ export const work = {
   company: "We Are Beebay",
   role: "Cloud and DevSecOps Engineer",
   period: "February 2024 to today",
-  intro: "One large retail client, three connected pieces of work. Each one has its own page: the problem, my part, the decisions and the limits.",
+  intro: "One major retail group, three connected pieces of work. Each one has its own page: the problem, my part, the decisions and the limits.",
 };
 
 export const earlierWork = {
   company: "MTS System",
-  role: "DevOps Engineer",
-  period: "2022 to 2024",
+  role: "Software and DevOps Engineer",
+  period: "January 2022 to January 2024",
   points: [
-    "Built GitHub Actions pipelines.",
-    "Kept environments consistent with Ansible, and deployed with Docker Compose.",
-    "Set up HTTPS with NGINX, and diagnosed Linux and network problems.",
+    "2022: built a school management application with Spring Boot, Angular and SQL, and packaged it with Docker.",
+    "2022 to 2023: automated builds, tests, code analysis and image publishing. Configured and secured Linux VMs with Ansible, and looked after NGINX, DNS and HTTPS.",
+    "2023 to 2024: extended the pipelines to Kubernetes, with Argo CD keeping deployments in sync. Standardised pipeline templates and image versions.",
   ],
-  tools: ["GitHub Actions", "Ansible", "Docker Compose", "NGINX", "Linux"],
+  tools: ["Spring Boot", "Angular", "GitHub Actions", "Maven", "SonarQube", "Ansible", "Docker Compose", "NGINX", "Kubernetes", "Argo CD"],
 };
 
 export const lab = {
