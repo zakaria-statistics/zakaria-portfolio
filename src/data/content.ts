@@ -27,7 +27,7 @@ export const hero = {
   facts: [
     { key: "location", value: "Casablanca, Morocco" },
     { key: "languages", value: "English, French" },
-    { key: "status", value: "Open to new roles, in Casablanca or remote" },
+    { key: "status", value: "Open to new roles: permanent, freelance or consulting. Casablanca, remote, or relocation anywhere" },
   ],
 };
 
