@@ -166,10 +166,11 @@ export const education = [
 
 // "file" is the certificate in public/certificates, when there is one.
 export const courses: { name: string; file?: string }[] = [
-  { name: "Containers, Kubernetes and OpenShift (IBM, 2023)", file: "kube_cert.pdf" },
+  { name: "Terraform Basics (KodeKloud, 2025)" },
+  { name: "GitLab CI/CD Pipelines (KodeKloud, 2025)" },
+  { name: "Containers, Kubernetes and OpenShift (IBM, 2024)", file: "kube_cert.pdf" },
   { name: "Docker Essentials (IBM, 2023)", file: "docker_cert.pdf" },
-  { name: "SQL and Relational Databases (IBM)", file: "sql_cert.pdf" },
-  { name: "Networking Essentials (Cisco, 2022)", file: "networking_cert.pdf" },
-  { name: "Linux Unhatched (Cisco, 2022)", file: "linux_cert.pdf" },
-  { name: "Kubernetes (KodeKloud, 2023)" },
+  { name: "SQL and Relational Databases (IBM, 2023)", file: "sql_cert.pdf" },
+  { name: "Networking Essentials (Cisco, 2023)", file: "networking_cert.pdf" },
+  { name: "Linux Unhatched (Cisco, 2023)", file: "linux_cert.pdf" },
 ];
