@@ -25,7 +25,6 @@ function Links() {
       <a className="rounded bg-green px-5 py-2.5 font-bold text-bg hover:bg-cyan transition-colors" href={`mailto:${site.email}`}>Email me</a>
       <a className={link} href={site.linkedin}>LinkedIn</a>
       <a className={link} href={site.github}>GitHub</a>
-      <a className={link} href={site.blog}>Blog</a>
     </p>
   );
 }
@@ -102,7 +101,7 @@ export default function Home() {
                     </ul>
                   </div>
                 </li>
-                <li className="flex gap-2"><Branch /><span><strong className="text-blue">GPU virtual machine</strong> <span className="text-text-dim">(language model experiments)</span></span></li>
+                <li className="flex gap-2"><Branch /><span><strong className="text-blue">GPU virtual machine</strong> <span className="text-text-dim">(hybrid BM25 + BGE-M3 RAG pipeline, with cloud API and local Qwen3 fallback)</span></span></li>
                 <li className="flex gap-2"><Branch last /><span><strong className="text-blue">Network storage</strong> <span className="text-text-dim">(files shared with my phone and laptop)</span></span></li>
               </ul>
             </li>
@@ -145,7 +144,7 @@ export default function Home() {
         </Section>
 
         <Section id="contact" title="contact" command="mail zakaria" heading="Hiring, or want to compare notes?">
-          <p className="mt-3 max-w-[68ch] text-text-dim">I’m looking for cloud, DevSecOps and platform roles.</p>
+          <p className="mt-3 max-w-[68ch] text-text-dim">I’m looking for DevSecOps, Azure cloud, DevOps and AI platform roles.</p>
           <Links />
         </Section>
       </main>
