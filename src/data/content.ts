@@ -25,6 +25,7 @@ export const hero = {
   intro:
     "I started in software development in 2022 and moved into DevOps at MTS System. Today at We Are Beebay, I help a major retail group design private Azure infrastructure, modernise business applications and build security checks into CI/CD pipelines.",
   facts: [
+    { key: "experience", value: "5 years (software development, then DevOps and DevSecOps, since January 2022)" },
     { key: "location", value: "Casablanca, Morocco" },
     { key: "languages", value: "English, French" },
     { key: "status", value: "Open to new roles: permanent, freelance or consulting. Casablanca, remote, or relocation anywhere" },
@@ -117,6 +118,16 @@ export const lab = {
 
 export const projects = [
   {
+    name: "azure-homelab-hybrid",
+    text: "Terraform for an Azure Kubernetes cluster that sends its metrics to my homelab over a private network.",
+    tools: "Terraform, AKS, Azure VNet, Tailscale, Grafana Alloy",
+  },
+  {
+    name: "vault-dynamic-credentials",
+    text: "Vault issues each Kubernetes workload a PostgreSQL password that expires after a few hours.",
+    tools: "Vault, Kubernetes, PostgreSQL",
+  },
+  {
     name: "python-reports",
     text: "Turns the output of several security scanners into one prioritised list of fixes, using a language model.",
     tools: "Python, GitLab CI, SonarQube, SpotBugs, Gitleaks",
@@ -125,6 +136,16 @@ export const projects = [
     name: "azure-policies",
     text: "Terraform modules for Azure with separate dev and prod, remote state, Key Vault secrets and custom policies.",
     tools: "Terraform, Azure Policy, Key Vault",
+  },
+  {
+    name: "rag-architecture",
+    text: "RAG broken down from first principles as small runnable modules: chunking, hybrid retrieval and evaluation.",
+    tools: "Python, BM25, BGE-M3, Local LLMs",
+  },
+  {
+    name: "docai",
+    text: "A command-line tool to search, summarise and chat with documents using local models.",
+    tools: "Python, LangChain, Ollama, ChromaDB",
   },
   {
     name: "ansible-config-project",
@@ -141,21 +162,16 @@ export const projects = [
     text: "Labs and notes on how packets move through iptables and Kubernetes, with scripts that compare a machine before and after a change.",
     tools: "Linux, iptables, Kubernetes, Bash",
   },
-  {
-    name: "docai",
-    text: "A command-line tool to search, summarise and chat with documents using local models.",
-    tools: "Python, LangChain, Ollama, ChromaDB",
-  },
 ];
 
 export const learning = {
-  intro: "I’m working through DevSecOps one topic at a time, and preparing for AZ-104 and CKA.",
+  intro: "I’m working through DevSecOps one topic at a time, and preparing for the Microsoft AZ-104 exam (with CKA next).",
   topics: [
     { name: "Code scanning (SAST)", state: "done" },
     { name: "Dependencies (SCA)", state: "done" },
     { name: "Secret detection", state: "done" },
     { name: "Running apps (DAST)", state: "done" },
-    { name: "Container security", state: "now" },
+    { name: "Container and runtime security hardening", state: "now" },
   ],
 };
 
